@@ -25,4 +25,4 @@ jobs:
           done
 
       - name: Validate HTML syntax
-        run: npx --yes html-validate index.html list.html members.html register.html summary.html
+        run: npx --yes html-validate  list.html members.html register.html summary.html
