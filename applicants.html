@@ -5,6 +5,91 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>รายชื่อผู้สมัครวิ่ง</title>
   <link rel="stylesheet" href="style.css">
+  <style>
+    .action-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: nowrap;
+    }
+    .btn-delete {
+      background-color: #dc3545;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .btn-delete:hover {
+      background-color: #bb2d3b;
+    }
+    .btn-reset {
+      background-color: #6c757d;
+      color: #fff;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-reset:hover {
+      background-color: #5c636a;
+    }
+    .empty-row {
+      text-align: center;
+      color: #666;
+      padding: 20px;
+    }
+    /* Modal สำหรับแก้ไขข้อมูล */
+    .modal-overlay {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.5);
+      align-items: center;
+      justify-content: center;
+      z-index: 1000;
+      padding: 16px;
+    }
+    .modal-overlay.show {
+      display: flex;
+    }
+    .modal-content {
+      background: #fff;
+      padding: 24px;
+      border-radius: 8px;
+      width: 100%;
+      max-width: 500px;
+      max-height: 90vh;
+      overflow-y: auto;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    }
+    .modal-content h3 {
+      margin-top: 0;
+      margin-bottom: 16px;
+    }
+    .modal-actions {
+      display: flex;
+      justify-content: flex-end;
+      gap: 8px;
+      margin-top: 16px;
+    }
+    .btn-cancel {
+      background-color: #6c757d;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+    .btn-save {
+      background-color: #198754;
+      color: #fff;
+      border: none;
+      padding: 8px 16px;
+      border-radius: 4px;
+      cursor: pointer;
+    }
+  </style>
 </head>
 <body>
   <header class="site-header">
@@ -27,17 +112,18 @@
         <a href="register.html" class="btn-add">+ เพิ่มผู้สมัครใหม่</a>
       </div>
 
-      <form class="search-bar" action="#" method="get">
+      <form class="search-bar" id="search-form">
         <label for="search-by">ค้นหาด้วย</label>
         <select id="search-by" name="search_by">
-          <option value="">--กรุณาเลือก--</option>
+          <option value="all">--ทั้งหมด--</option>
           <option value="name">ชื่อ-นามสกุล</option>
           <option value="citizen_id">เลขบัตรประชาชน</option>
           <option value="distance">ประเภทระยะทาง</option>
         </select>
         <label for="search-keyword" class="sr-only">คำค้นหา</label>
-        <input type="text" id="search-keyword" name="q" placeholder="Search">
+        <input type="text" id="search-keyword" name="q" placeholder="พิมพ์คำค้นหา...">
         <button type="submit" class="btn-search">Search</button>
+        <button type="button" id="btn-reset" class="btn-reset">ล้างค่า</button>
       </form>
 
       <div class="table-responsive">
@@ -55,92 +141,252 @@
               <th scope="col">จัดการ</th>
             </tr>
           </thead>
-          <tbody>
-            <tr>
-              <td>1</td>
-              <td>123456789005</td>
-              <td>นางสาว</td>
-              <td>ขวัญชนก สุวรรณสวยมาก</td>
-              <td>11111</td>
-              <td>M</td>
-              <td>5 กิโลเมตร</td>
-              <td>22/01/2026 16:01</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>2</td>
-              <td>112</td>
-              <td>นางสาว</td>
-              <td>น้องแนนนี่</td>
-              <td>00000000</td>
-              <td>L</td>
-              <td>5 กิโลเมตร</td>
-              <td>22/01/2026 04:35</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>3</td>
-              <td>7777</td>
-              <td>นางสาว</td>
-              <td>บุญรอดสุดหล่อ</td>
-              <td>22222111</td>
-              <td>L</td>
-              <td>10 กิโลเมตร</td>
-              <td>03/01/2026 04:36</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>4</td>
-              <td>123456789020</td>
-              <td>นางสาว</td>
-              <td>ปิยนันท์ พุกมาก</td>
-              <td>0453267354</td>
-              <td>2XL</td>
-              <td>10 กิโลเมตร</td>
-              <td>17/01/2026 15:59</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>5</td>
-              <td>1234567891033</td>
-              <td>นาย</td>
-              <td>ชนาสิน อ้อวิเศษ</td>
-              <td>0989767564</td>
-              <td>XL</td>
-              <td>5 กิโลเมตร</td>
-              <td>29/01/2026 04:37</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>6</td>
-              <td>1234567891011</td>
-              <td>นางสาว</td>
-              <td>อาทิตยา ภูชาญ</td>
-              <td>0453267354</td>
-              <td>2XL</td>
-              <td>10 กิโลเมตร</td>
-              <td>17/01/2026 15:59</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
-            <tr>
-              <td>7</td>
-              <td>1234567891033</td>
-              <td>นาย</td>
-              <td>ชนาสิน อ้อวิเศษ</td>
-              <td>0989767564</td>
-              <td>XL</td>
-              <td>5 กิโลเมตร</td>
-              <td>29/01/2026 04:37</td>
-              <td><button type="button" class="btn-edit">แก้ไข</button></td>
-            </tr>
+          <tbody id="applicants-tbody">
+            <!-- แสดงผลด้วย JavaScript -->
           </tbody>
         </table>
       </div>
     </section>
   </main>
 
+  <!-- Modal แก้ไขข้อมูลผู้สมัคร -->
+  <div class="modal-overlay" id="edit-modal" aria-hidden="true">
+    <div class="modal-content">
+      <h3>แก้ไขข้อมูลผู้สมัคร</h3>
+      <form id="edit-form">
+        <input type="hidden" id="edit-id">
+        <div class="form-group">
+          <label for="edit-citizen-id">เลขบัตรประชาชน</label>
+          <input type="text" id="edit-citizen-id" maxlength="17" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-prefix">คำนำหน้า</label>
+            <select id="edit-prefix" required>
+              <option value="นาย">นาย</option>
+              <option value="นาง">นาง</option>
+              <option value="นางสาว">นางสาว</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-fullname">ชื่อ-นามสกุล</label>
+            <input type="text" id="edit-fullname" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-phone">เบอร์โทรศัพท์</label>
+          <input type="tel" id="edit-phone" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label for="edit-shirt-size">ขนาดเสื้อ</label>
+            <select id="edit-shirt-size" required>
+              <option value="S">S</option>
+              <option value="M">M</option>
+              <option value="L">L</option>
+              <option value="XL">XL</option>
+              <option value="2XL">2XL</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="edit-distance">ประเภทระยะทาง</label>
+            <select id="edit-distance" required>
+              <option value="3 กิโลเมตร">3 กิโลเมตร (Fun Run)</option>
+              <option value="5 กิโลเมตร">5 กิโลเมตร (Mini Run)</option>
+              <option value="10 กิโลเมตร">10 กิโลเมตร (Mini Marathon)</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label for="edit-register-date">วันที่สมัคร</label>
+          <input type="text" id="edit-register-date" placeholder="DD/MM/YYYY HH:mm" required>
+        </div>
+        <div class="modal-actions">
+          <button type="button" class="btn-cancel" id="btn-cancel-edit">ยกเลิก</button>
+          <button type="submit" class="btn-save">บันทึกการแก้ไข</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <footer class="site-footer">
     <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี - วิชาการพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)</p>
   </footer>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    // ข้อมูลตั้งต้น (ใช้กรณีเปิดครั้งแรกและยังไม่มีข้อมูลใน localStorage)
+    const defaultApplicants = [
+      { id: 1, citizen_id: '123456789005', prefix: 'นางสาว', fullname: 'ขวัญชนก สุวรรณสวยมาก', phone: '11111', shirt_size: 'M', distance: '5 กิโลเมตร', register_date: '22/01/2026 16:01' },
+      { id: 2, citizen_id: '112', prefix: 'นางสาว', fullname: 'น้องแนนนี่', phone: '00000000', shirt_size: 'L', distance: '5 กิโลเมตร', register_date: '22/01/2026 04:35' },
+      { id: 3, citizen_id: '7777', prefix: 'นางสาว', fullname: 'บุญรอดสุดหล่อ', phone: '22222111', shirt_size: 'L', distance: '10 กิโลเมตร', register_date: '03/01/2026 04:36' },
+      { id: 4, citizen_id: '123456789020', prefix: 'นางสาว', fullname: 'ปิยนันท์ พุกมาก', phone: '0453267354', shirt_size: '2XL', distance: '10 กิโลเมตร', register_date: '17/01/2026 15:59' },
+      { id: 5, citizen_id: '1234567891033', prefix: 'นาย', fullname: 'ชนาสิน อ้อวิเศษ', phone: '0989767564', shirt_size: 'XL', distance: '5 กิโลเมตร', register_date: '29/01/2026 04:37' },
+      { id: 6, citizen_id: '1234567891011', prefix: 'นางสาว', fullname: 'อาทิตยา ภูชาญ', phone: '0453267354', shirt_size: '2XL', distance: '10 กิโลเมตร', register_date: '17/01/2026 15:59' },
+      { id: 7, citizen_id: '1234567891033', prefix: 'นาย', fullname: 'ชนาสิน อ้อวิเศษ', phone: '0989767564', shirt_size: 'XL', distance: '5 กิโลเมตร', register_date: '29/01/2026 04:37' }
+    ];
+
+    function getApplicants() {
+      const data = localStorage.getItem(STORAGE_KEY);
+      if (!data) {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(defaultApplicants));
+        return [...defaultApplicants];
+      }
+      return JSON.parse(data);
+    }
+
+    function saveApplicants(list) {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    }
+
+    function escapeHtml(text) {
+      const div = document.createElement('div');
+      div.textContent = text;
+      return div.innerHTML;
+    }
+
+    function renderTable(list) {
+      const tbody = document.getElementById('applicants-tbody');
+      if (list.length === 0) {
+        tbody.innerHTML = '<tr><td colspan="9" class="empty-row">ไม่พบข้อมูลผู้สมัคร</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = list.map((item, index) => `
+        <tr>
+          <td>${index + 1}</td>
+          <td>${escapeHtml(item.citizen_id)}</td>
+          <td>${escapeHtml(item.prefix)}</td>
+          <td>${escapeHtml(item.fullname)}</td>
+          <td>${escapeHtml(item.phone)}</td>
+          <td>${escapeHtml(item.shirt_size)}</td>
+          <td>${escapeHtml(item.distance)}</td>
+          <td>${escapeHtml(item.register_date)}</td>
+          <td>
+            <div class="action-buttons">
+              <button type="button" class="btn-edit" onclick="openEditModal(${item.id})">แก้ไข</button>
+              <button type="button" class="btn-delete" onclick="deleteApplicant(${item.id})">ลบ</button>
+            </div>
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // ระบบค้นหา
+    function applySearch() {
+      const searchBy = document.getElementById('search-by').value;
+      const keyword = document.getElementById('search-keyword').value.trim().toLowerCase();
+      const allApplicants = getApplicants();
+
+      if (!keyword) {
+        renderTable(allApplicants);
+        return;
+      }
+
+      const filtered = allApplicants.filter(item => {
+        if (searchBy === 'name') {
+          return item.fullname.toLowerCase().includes(keyword);
+        } else if (searchBy === 'citizen_id') {
+          return item.citizen_id.toLowerCase().includes(keyword);
+        } else if (searchBy === 'distance') {
+          return item.distance.toLowerCase().includes(keyword);
+        } else {
+          return (
+            item.fullname.toLowerCase().includes(keyword) ||
+            item.citizen_id.toLowerCase().includes(keyword) ||
+            item.distance.toLowerCase().includes(keyword) ||
+            item.phone.toLowerCase().includes(keyword)
+          );
+        }
+      });
+
+      renderTable(filtered);
+    }
+
+    document.getElementById('search-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      applySearch();
+    });
+
+    document.getElementById('search-keyword').addEventListener('input', applySearch);
+
+    document.getElementById('btn-reset').addEventListener('click', function() {
+      document.getElementById('search-by').value = 'all';
+      document.getElementById('search-keyword').value = '';
+      renderTable(getApplicants());
+    });
+
+    // ระบบลบข้อมูล
+    function deleteApplicant(id) {
+      const list = getApplicants();
+      const target = list.find(item => item.id === id);
+      if (!target) return;
+
+      if (confirm(`คุณต้องการลบรายชื่อ "${target.prefix}${target.fullname}" ใช่หรือไม่?`)) {
+        const updated = list.filter(item => item.id !== id);
+        saveApplicants(updated);
+        applySearch();
+      }
+    }
+
+    // ระบบแก้ไขข้อมูล (Modal)
+    const editModal = document.getElementById('edit-modal');
+
+    function openEditModal(id) {
+      const list = getApplicants();
+      const item = list.find(a => a.id === id);
+      if (!item) return;
+
+      document.getElementById('edit-id').value = item.id;
+      document.getElementById('edit-citizen-id').value = item.citizen_id;
+      document.getElementById('edit-prefix').value = item.prefix;
+      document.getElementById('edit-fullname').value = item.fullname;
+      document.getElementById('edit-phone').value = item.phone;
+      document.getElementById('edit-shirt-size').value = item.shirt_size;
+      document.getElementById('edit-distance').value = item.distance;
+      document.getElementById('edit-register-date').value = item.register_date;
+
+      editModal.classList.add('show');
+      editModal.setAttribute('aria-hidden', 'false');
+    }
+
+    function closeEditModal() {
+      editModal.classList.remove('show');
+      editModal.setAttribute('aria-hidden', 'true');
+    }
+
+    document.getElementById('btn-cancel-edit').addEventListener('click', closeEditModal);
+
+    editModal.addEventListener('click', function(e) {
+      if (e.target === editModal) closeEditModal();
+    });
+
+    document.getElementById('edit-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById('edit-id').value);
+      const list = getApplicants();
+      const index = list.findIndex(a => a.id === id);
+      if (index === -1) return;
+
+      list[index] = {
+        id: id,
+        citizen_id: document.getElementById('edit-citizen-id').value.trim(),
+        prefix: document.getElementById('edit-prefix').value,
+        fullname: document.getElementById('edit-fullname').value.trim(),
+        phone: document.getElementById('edit-phone').value.trim(),
+        shirt_size: document.getElementById('edit-shirt-size').value,
+        distance: document.getElementById('edit-distance').value,
+        register_date: document.getElementById('edit-register-date').value.trim()
+      };
+
+      saveApplicants(list);
+      closeEditModal();
+      applySearch();
+    });
+
+    // โหลดข้อมูลครั้งแรก
+    renderTable(getApplicants());
+  </script>
 </body>
 </html>

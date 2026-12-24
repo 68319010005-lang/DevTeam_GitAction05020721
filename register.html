@@ -23,7 +23,7 @@
   <main class="container">
     <section class="card form-card">
       <h2>ฟอร์มสมัครงานวิ่ง</h2>
-      <form action="#" method="post">
+      <form id="register-form">
         <div class="form-group">
           <label for="citizen-id">เลขบัตรประชาชน (13 หลัก)</label>
           <input type="text" id="citizen-id" name="citizen_id" placeholder="X-XXXX-XXXXX-XX-X" maxlength="17" required>
@@ -54,9 +54,9 @@
           <label for="distance">ประเภทที่สมัคร</label>
           <select id="distance" name="distance" required>
             <option value="">--กรุณาเลือกประเภทการวิ่ง--</option>
-            <option value="3km">3 กิโลเมตร (Fun Run)</option>
-            <option value="5km">5 กิโลเมตร (Mini Run)</option>
-            <option value="10km">10 กิโลเมตร (Mini Marathon)</option>
+            <option value="3 กิโลเมตร">3 กิโลเมตร (Fun Run)</option>
+            <option value="5 กิโลเมตร">5 กิโลเมตร (Mini Run)</option>
+            <option value="10 กิโลเมตร">10 กิโลเมตร (Mini Marathon)</option>
           </select>
         </div>
 
@@ -86,5 +86,41 @@
   <footer class="site-footer">
     <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี - วิชาการพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)</p>
   </footer>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    // แปลงวันที่จาก datetime-local เป็น DD/MM/YYYY HH:mm
+    function formatDateTime(value) {
+      if (!value) return '';
+      const [datePart, timePart] = value.split('T');
+      const [year, month, day] = datePart.split('-');
+      return `${day}/${month}/${year} ${timePart}`;
+    }
+
+    document.getElementById('register-form').addEventListener('submit', function(e) {
+      e.preventDefault();
+
+      const existing = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+      const nextId = existing.length > 0 ? Math.max(...existing.map(item => item.id)) + 1 : 1;
+
+      const newApplicant = {
+        id: nextId,
+        citizen_id: document.getElementById('citizen-id').value.trim(),
+        prefix: document.getElementById('prefix').value,
+        fullname: document.getElementById('fullname').value.trim(),
+        phone: document.getElementById('phone').value.trim(),
+        shirt_size: document.getElementById('shirt-size').value,
+        distance: document.getElementById('distance').value,
+        register_date: formatDateTime(document.getElementById('register-date').value)
+      };
+
+      existing.push(newApplicant);
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(existing));
+
+      alert('บันทึกข้อมูลการสมัครเรียบร้อยแล้ว');
+      window.location.href = 'applicants.html';
+    });
+  </script>
 </body>
 </html>

@@ -23,31 +23,31 @@
   <main class="container">
     <section class="summary-header">
       <h2>ระบบสรุปสถิติการสมัครงานวิ่ง</h2>
-      <p class="update-time">อัปเดตข้อมูลล่าสุด: 29/01/2026 04:37</p>
+      <p class="update-time" id="update-time">อัปเดตข้อมูลล่าสุด: -</p>
     </section>
 
     <section class="stats-grid" aria-label="สถิติผู้สมัคร">
       <article class="stat-card stat-total">
         <h3>ผู้สมัครทั้งหมด</h3>
-        <p class="stat-number">7</p>
+        <p class="stat-number" id="stat-total">0</p>
         <p class="stat-unit">รายชื่อ</p>
       </article>
 
       <article class="stat-card stat-3k">
         <h3>3 กิโลเมตร</h3>
-        <p class="stat-number">0</p>
+        <p class="stat-number" id="stat-3k">0</p>
         <p class="stat-unit">คน</p>
       </article>
 
       <article class="stat-card stat-5k">
         <h3>5 กิโลเมตร</h3>
-        <p class="stat-number">4</p>
+        <p class="stat-number" id="stat-5k">0</p>
         <p class="stat-unit">คน</p>
       </article>
 
       <article class="stat-card stat-10k">
         <h3>10 กิโลเมตร</h3>
-        <p class="stat-number">3</p>
+        <p class="stat-number" id="stat-10k">0</p>
         <p class="stat-unit">คน</p>
       </article>
     </section>
@@ -56,5 +56,62 @@
   <footer class="site-footer">
     <p>วิทยาลัยอาชีวศึกษาสิงห์บุรี - วิชาการพัฒนาซอฟต์แวร์รูปแบบเดฟออฟส์ (DevOps)</p>
   </footer>
+
+  <script>
+    const STORAGE_KEY = 'running_applicants';
+
+    function formatNow() {
+      const now = new Date();
+      const dd = String(now.getDate()).padStart(2, '0');
+      const mm = String(now.getMonth() + 1).padStart(2, '0');
+      const yyyy = now.getFullYear();
+      const hh = String(now.getHours()).padStart(2, '0');
+      const min = String(now.getMinutes()).padStart(2, '0');
+      return `${dd}/${mm}/${yyyy} ${hh}:${min}`;
+    }
+
+    function updateSummary() {
+      const data = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+
+      let count3k = 0;
+      let count5k = 0;
+      let count10k = 0;
+
+      data.forEach(item => {
+        if (item.distance === '3 กิโลเมตร' || item.distance === '3km') {
+          count3k++;
+        } else if (item.distance === '5 กิโลเมตร' || item.distance === '5km') {
+          count5k++;
+        } else if (item.distance === '10 กิโลเมตร' || item.distance === '10km') {
+          count10k++;
+        }
+      });
+
+      document.getElementById('stat-total').textContent = data.length;
+      document.getElementById('stat-3k').textContent = count3k;
+      document.getElementById('stat-5k').textContent = count5k;
+      document.getElementById('stat-10k').textContent = count10k;
+
+      // ใช้วันที่สมัครล่าสุดในระบบ หรือถ้าไม่มีข้อมูลให้ใช้เวลาปัจจุบัน
+      if (data.length > 0) {
+        const lastApplicant = data[data.length - 1];
+        document.getElementById('update-time').textContent =
+          `อัปเดตข้อมูลล่าสุด: ${lastApplicant.register_date || formatNow()}`;
+      } else {
+        document.getElementById('update-time').textContent =
+          `อัปเดตข้อมูลล่าสุด: ${formatNow()}`;
+      }
+    }
+
+    // อัปเดตทันทีเมื่อเปิดหน้า
+    updateSummary();
+
+    // อัปเดตอัตโนมัติถ้ามีการแก้ไขข้อมูลจากอีกแท็บหนึ่ง
+    window.addEventListener('storage', function(e) {
+      if (e.key === STORAGE_KEY) {
+        updateSummary();
+      }
+    });
+  </script>
 </body>
 </html>
