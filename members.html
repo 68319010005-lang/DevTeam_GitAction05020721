@@ -25,9 +25,9 @@
       <h2 class="card-title">จัดการสมาชิกและข้อมูลระบบ</h2>
       <p class="subtitle">จัดการข้อมูลผู้สมัครทั้งหมดในระบบ (รองรับการรีเซ็ตข้อมูลทดสอบ)</p>
 
-      <div style="display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; margin-bottom: 24px;">
-        <button class="btn btn-secondary" onclick="loadSampleData()">โหลดข้อมูลตัวอย่าง (7 คน)</button>
-        <button class="btn btn-danger" onclick="clearAllData()">ล้างรายชื่อผู้สมัครทั้งหมด</button>
+      <div class="action-bar">
+        <button type="button" class="btn btn-secondary" onclick="loadSampleData()">โหลดข้อมูลตัวอย่าง (7 คน)</button>
+        <button type="button" class="btn btn-danger" onclick="clearAllData()">ล้างรายชื่อผู้สมัครทั้งหมด</button>
       </div>
 
       <div class="table-wrap">
@@ -55,7 +55,7 @@
       const tbody = document.getElementById('memberTable');
 
       if (applicants.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center; color:#6b7280; padding:24px;">ยังไม่มีข้อมูลสมาชิกในระบบ</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" class="empty-row">ยังไม่มีข้อมูลสมาชิกในระบบ</td></tr>';
         return;
       }
 
