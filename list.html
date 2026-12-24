@@ -25,10 +25,9 @@
       <h2 class="card-title">รายชื่อผู้สมัครทั้งหมด</h2>
       <p class="subtitle">ค้นหาและตรวจสอบข้อมูลผู้สมัครวิ่ง</p>
 
-      <div style="display: flex; gap: 12px; margin-bottom: 16px; flex-wrap: wrap;">
-        <input type="text" id="searchInput" placeholder="ค้นหาชื่อ หรือ เบอร์โทร..."
-               style="flex: 1; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; min-width: 200px;">
-        <select id="filterDistance" style="padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px;">
+      <div class="filter-bar">
+        <input type="text" id="searchInput" class="search-input" placeholder="ค้นหาชื่อ หรือ เบอร์โทร...">
+        <select id="filterDistance" class="filter-select">
           <option value="all">ทุกระยะทาง</option>
           <option value="3">3 กิโลเมตร</option>
           <option value="5">5 กิโลเมตร</option>
@@ -71,7 +70,7 @@
       });
 
       if (filtered.length === 0) {
-        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center; color:#6b7280; padding:24px;">ไม่พบข้อมูลผู้สมัคร</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="7" class="empty-row">ไม่พบข้อมูลผู้สมัคร</td></tr>';
         return;
       }
 
@@ -84,7 +83,7 @@
           <td>${item.shirtSize}</td>
           <td>${item.createdAt || '-'}</td>
           <td>
-            <button class="btn btn-danger" onclick="deleteApplicant(${item.id})">ลบ</button>
+            <button type="button" class="btn btn-danger" onclick="deleteApplicant(${item.id})">ลบ</button>
           </td>
         </tr>
       `).join('');
