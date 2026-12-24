@@ -1,0 +1,28 @@
+name: HTML Code Validation
+
+on:
+  push:
+    branches: ["main"]
+  pull_request:
+    branches: ["main"]
+
+jobs:
+  validate-html:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+
+      - name: Check HTML files exist
+        run: |
+          for f in index.html list.html members.html register.html summary.html; do
+            test -f "$f"
+          done
+
+      - name: Validate HTML syntax
+        run: npx --yes html-validate index.html list.html members.html register.html summary.html
