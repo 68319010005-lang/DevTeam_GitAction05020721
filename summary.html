@@ -1,0 +1,641 @@
+
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบรับสมัครงานวิ่ง วิทยาลัยอาชีวศึกษาสิงห์บุรี</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Prompt -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Prompt:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Tailwind Custom Configuration -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Prompt', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            gold: '#D69014',
+                            goldDark: '#B8790E',
+                            navy: '#1A237E',
+                            blue: '#1D63ED',
+                            green: '#1E8E3E',
+                            orange: '#F57C00',
+                            red: '#D32F2F',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Prompt', sans-serif;
+            background-color: #F4F6F9;
+        }
+        /* Smooth fade transition for tab switching */
+        .tab-content {
+            animation: fadeIn 0.25s ease-in-out;
+        }
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(6px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col text-gray-800">
+
+    <!-- 1. Header Section (ตามภาพที่ 1) -->
+    <header class="bg-[#D69014] text-white py-8 px-4 text-center shadow-sm">
+        <div class="max-w-5xl mx-auto">
+            <h1 class="text-2xl sm:text-3xl md:text-4xl font-bold tracking-wide">
+                ระบบรับสมัครงานวิ่ง
+            </h1>
+            <p class="mt-2 text-sm sm:text-base font-normal text-amber-50">
+                วิทยาลัยอาชีวศึกษาสิงห์บุรี
+            </p>
+        </div>
+    </header>
+
+    <!-- 2. Navigation Bar (ตามภาพที่ 1) -->
+    <nav class="bg-white border-b border-gray-200 shadow-sm sticky top-0 z-30">
+        <div class="max-w-5xl mx-auto px-2">
+            <div class="flex justify-center items-center space-x-1 sm:space-x-6 overflow-x-auto no-scrollbar">
+                <button data-tab="register" class="nav-btn px-3 sm:px-5 py-4 text-sm sm:text-base font-medium text-gray-500 hover:text-[#D69014] border-b-[3px] border-transparent transition-colors whitespace-nowrap">
+                    สมัครวิ่ง
+                </button>
+                <button data-tab="list" class="nav-btn px-3 sm:px-5 py-4 text-sm sm:text-base font-medium text-gray-500 hover:text-[#D69014] border-b-[3px] border-transparent transition-colors whitespace-nowrap">
+                    รายชื่อผู้สมัคร
+                </button>
+                <button data-tab="summary" class="nav-btn px-3 sm:px-5 py-4 text-sm sm:text-base font-semibold text-[#D69014] border-b-[3px] border-[#D69014] transition-colors whitespace-nowrap">
+                    สรุปผล
+                </button>
+                <button data-tab="members" class="nav-btn px-3 sm:px-5 py-4 text-sm sm:text-base font-medium text-gray-500 hover:text-[#D69014] border-b-[3px] border-transparent transition-colors whitespace-nowrap">
+                    จัดการสมาชิก
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content Area -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8 sm:py-12">
+
+        <!-- ============================================== -->
+        <!-- TAB 3: สรุปผล (Default Active - ออกแบบตามภาพที่ 2) -->
+        <!-- ============================================== -->
+        <section id="tab-summary" class="tab-content">
+            <div class="text-center mb-10">
+                <h2 class="text-2xl sm:text-3xl font-bold text-[#1A237E]">
+                    ระบบสรุปสถิติการสมัครงานวิ่ง
+                </h2>
+                <p id="last-updated-text" class="text-sm text-gray-500 mt-2">
+                    อัปเดตข้อมูลล่าสุด: --/--/---- --:--
+                </p>
+            </div>
+
+            <!-- 4 Summary Cards Grid -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 sm:gap-6">
+                <!-- Card 1: ผู้สมัครทั้งหมด -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 px-6 py-8 flex flex-col items-center justify-center text-center">
+                    <span class="text-sm font-medium text-gray-600 mb-3">ผู้สมัครทั้งหมด</span>
+                    <span id="stat-total" class="text-5xl font-bold text-[#1D63ED] leading-none">0</span>
+                    <span class="text-xs text-gray-500 mt-3 mb-4">รายชื่อ</span>
+                    <div class="w-10 h-1 bg-[#1D63ED] rounded-full"></div>
+                </div>
+
+                <!-- Card 2: 3 กิโลเมตร -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 px-6 py-8 flex flex-col items-center justify-center text-center">
+                    <span class="text-sm font-medium text-gray-600 mb-3">3 กิโลเมตร</span>
+                    <span id="stat-3k" class="text-5xl font-bold text-[#1E8E3E] leading-none">0</span>
+                    <span class="text-xs text-gray-500 mt-3 mb-4">คน</span>
+                    <div class="w-10 h-1 bg-[#1E8E3E] rounded-full"></div>
+                </div>
+
+                <!-- Card 3: 5 กิโลเมตร -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 px-6 py-8 flex flex-col items-center justify-center text-center">
+                    <span class="text-sm font-medium text-gray-600 mb-3">5 กิโลเมตร</span>
+                    <span id="stat-5k" class="text-5xl font-bold text-[#F57C00] leading-none">0</span>
+                    <span class="text-xs text-gray-500 mt-3 mb-4">คน</span>
+                    <div class="w-10 h-1 bg-[#F57C00] rounded-full"></div>
+                </div>
+
+                <!-- Card 4: 10 กิโลเมตร -->
+                <div class="bg-white rounded-2xl shadow-sm hover:shadow-md transition-shadow border border-gray-100 px-6 py-8 flex flex-col items-center justify-center text-center">
+                    <span class="text-sm font-medium text-gray-600 mb-3">10 กิโลเมตร</span>
+                    <span id="stat-10k" class="text-5xl font-bold text-[#D32F2F] leading-none">0</span>
+                    <span class="text-xs text-gray-500 mt-3 mb-4">คน</span>
+                    <div class="w-10 h-1 bg-[#D32F2F] rounded-full"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 1: สมัครวิ่ง -->
+        <!-- ============================================== -->
+        <section id="tab-register" class="tab-content hidden">
+            <div class="max-w-xl mx-auto bg-white rounded-2xl shadow-sm border border-gray-200 p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <h2 class="text-xl sm:text-2xl font-bold text-gray-800">แบบฟอร์มสมัครวิ่ง</h2>
+                    <p class="text-sm text-gray-500 mt-1">กรุณากรอกข้อมูลให้ครบถ้วนเพื่อลงทะเบียน</p>
+                </div>
+
+                <form id="register-form" class="space-y-5">
+                    <div>
+                        <label for="reg-name" class="block text-sm font-medium text-gray-700 mb-1.5">ชื่อ - นามสกุล <span class="text-red-500">*</span></label>
+                        <input type="text" id="reg-name" required placeholder="เช่น นายสมชาย ใจดี"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none transition">
+                    </div>
+
+                    <div>
+                        <label for="reg-phone" class="block text-sm font-medium text-gray-700 mb-1.5">เบอร์โทรศัพท์ <span class="text-red-500">*</span></label>
+                        <input type="tel" id="reg-phone" required placeholder="เช่น 0812345678"
+                            class="w-full px-4 py-2.5 rounded-xl border border-gray-300 focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none transition">
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label for="reg-distance" class="block text-sm font-medium text-gray-700 mb-1.5">ประเภทระยะทาง <span class="text-red-500">*</span></label>
+                            <select id="reg-distance" required
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none transition">
+                                <option value="3 กิโลเมตร">3 กิโลเมตร (Walk &amp; Run)</option>
+                                <option value="5 กิโลเมตร" selected>5 กิโลเมตร (Fun Run)</option>
+                                <option value="10 กิโลเมตร">10 กิโลเมตร (Mini Marathon)</option>
+                            </select>
+                        </div>
+
+                        <div>
+                            <label for="reg-shirt" class="block text-sm font-medium text-gray-700 mb-1.5">ขนาดเสื้อ <span class="text-red-500">*</span></label>
+                            <select id="reg-shirt" required
+                                class="w-full px-4 py-2.5 rounded-xl border border-gray-300 bg-white focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none transition">
+                                <option value="S">S (รอบอก 36")</option>
+                                <option value="M" selected>M (รอบอก 38")</option>
+                                <option value="L">L (รอบอก 40")</option>
+                                <option value="XL">XL (รอบอก 42")</option>
+                                <option value="2XL">2XL (รอบอก 44")</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <button type="submit"
+                        class="w-full mt-2 bg-[#D69014] hover:bg-[#B8790E] text-white font-semibold py-3 px-6 rounded-xl shadow-sm transition-colors flex items-center justify-center gap-2">
+                        <span>ยืนยันการสมัคร</span>
+                    </button>
+                </form>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 2: รายชื่อผู้สมัคร -->
+        <!-- ============================================== -->
+        <section id="tab-list" class="tab-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800">รายชื่อผู้สมัครวิ่ง</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">ทั้งหมด <span id="list-count" class="font-semibold text-[#1D63ED]">0</span> รายการ</p>
+                    </div>
+
+                    <div class="flex flex-col sm:flex-row gap-3">
+                        <input type="text" id="search-input" placeholder="ค้นหาชื่อ หรือเบอร์โทร..."
+                            class="px-4 py-2 rounded-xl border border-gray-300 text-sm focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none w-full sm:w-56">
+
+                        <select id="filter-distance"
+                            class="px-4 py-2 rounded-xl border border-gray-300 bg-white text-sm focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none">
+                            <option value="all">ทุกระยะทาง</option>
+                            <option value="3 กิโลเมตร">3 กิโลเมตร</option>
+                            <option value="5 กิโลเมตร">5 กิโลเมตร</option>
+                            <option value="10 กิโลเมตร">10 กิโลเมตร</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-600 text-xs sm:text-sm uppercase tracking-wider border-b border-gray-200">
+                                <th class="py-3.5 px-4 text-center w-16">ลำดับ</th>
+                                <th class="py-3.5 px-4">ชื่อ - นามสกุล</th>
+                                <th class="py-3.5 px-4">ระยะทาง</th>
+                                <th class="py-3.5 px-4 text-center">ขนาดเสื้อ</th>
+                                <th class="py-3.5 px-4">เบอร์โทร</th>
+                                <th class="py-3.5 px-4">วันที่สมัคร</th>
+                                <th class="py-3.5 px-4 text-center w-24">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="applicants-tbody" class="divide-y divide-gray-100 text-sm">
+                            <!-- Rows injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="empty-list-state" class="hidden py-12 text-center text-gray-400">
+                    ไม่พบรายชื่อผู้สมัครที่ตรงกับเงื่อนไข
+                </div>
+            </div>
+        </section>
+
+        <!-- ============================================== -->
+        <!-- TAB 4: จัดการสมาชิก -->
+        <!-- ============================================== -->
+        <section id="tab-members" class="tab-content hidden">
+            <div class="bg-white rounded-2xl shadow-sm border border-gray-200 overflow-hidden">
+                <div class="p-5 sm:p-6 border-b border-gray-100 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <h2 class="text-xl font-bold text-gray-800">จัดการสมาชิก / ผู้ดูแลระบบ</h2>
+                        <p class="text-xs text-gray-500 mt-0.5">เพิ่มหรือลบรายชื่อเจ้าหน้าที่ดูแลระบบรับสมัครงานวิ่ง</p>
+                    </div>
+                </div>
+
+                <!-- Add Member Form -->
+                <form id="member-form" class="p-5 bg-gray-50 border-b border-gray-100 grid grid-cols-1 sm:grid-cols-4 gap-3 items-end">
+                    <div class="sm:col-span-2">
+                        <label for="member-name" class="block text-xs font-medium text-gray-600 mb-1">ชื่อ - นามสกุล เจ้าหน้าที่</label>
+                        <input type="text" id="member-name" required placeholder="เช่น อาจารย์สมศรี รักดี"
+                            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none">
+                    </div>
+                    <div>
+                        <label for="member-role" class="block text-xs font-medium text-gray-600 mb-1">ตำแหน่ง / สิทธิ์</label>
+                        <select id="member-role"
+                            class="w-full px-3.5 py-2 rounded-xl border border-gray-300 text-sm bg-white focus:ring-2 focus:ring-[#D69014] focus:border-[#D69014] outline-none">
+                            <option value="ผู้ดูแลระบบ">ผู้ดูแลระบบ</option>
+                            <option value="เจ้าหน้าที่รับสมัคร">เจ้าหน้าที่รับสมัคร</option>
+                            <option value="ฝ่ายการเงิน">ฝ่ายการเงิน</option>
+                        </select>
+                    </div>
+                    <button type="submit"
+                        class="bg-[#D69014] hover:bg-[#B8790E] text-white text-sm font-medium py-2 px-4 rounded-xl transition-colors">
+                        + เพิ่มสมาชิก
+                    </button>
+                </form>
+
+                <!-- Members Table -->
+                <div class="overflow-x-auto">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="bg-gray-50 text-gray-600 text-xs sm:text-sm border-b border-gray-200">
+                                <th class="py-3 px-4 text-center w-16">ลำดับ</th>
+                                <th class="py-3 px-4">ชื่อ - นามสกุล</th>
+                                <th class="py-3 px-4">บทบาท / ตำแหน่ง</th>
+                                <th class="py-3 px-4 text-center w-24">จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="members-tbody" class="divide-y divide-gray-100 text-sm">
+                            <!-- Members injected by JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="py-6 text-center text-xs text-gray-400">
+        &copy; 2026 ระบบรับสมัครงานวิ่ง วิทยาลัยอาชีวศึกษาสิงห์บุรี
+    </footer>
+
+    <!-- Toast Notification Container (แทนการใช้ alert) -->
+    <div id="toast-container" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+    <!-- Custom Confirm Modal (แทนการใช้ confirm) -->
+    <div id="confirm-modal" class="fixed inset-0 bg-black/40 z-50 hidden items-center justify-center p-4">
+        <div class="bg-white rounded-2xl shadow-xl max-w-sm w-full p-6 text-center">
+            <h3 id="confirm-title" class="text-lg font-bold text-gray-800 mb-2">ยืนยันการลบข้อมูล</h3>
+            <p id="confirm-message" class="text-sm text-gray-500 mb-6">คุณต้องการลบรายการนี้ใช่หรือไม่? ข้อมูลจะไม่สามารถกู้คืนได้</p>
+            <div class="flex gap-3 justify-center">
+                <button id="confirm-cancel-btn" class="px-5 py-2 rounded-xl border border-gray-300 text-gray-700 text-sm font-medium hover:bg-gray-50 transition">
+                    ยกเลิก
+                </button>
+                <button id="confirm-ok-btn" class="px-5 py-2 rounded-xl bg-red-600 text-white text-sm font-medium hover:bg-red-700 transition">
+                    ลบข้อมูล
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- Storage Keys ---
+        const APPLICANTS_KEY = 'svc_run_applicants_v1';
+        const MEMBERS_KEY = 'svc_run_members_v1';
+        const LAST_UPDATED_KEY = 'svc_run_last_updated_v1';
+
+        // --- Initial Mock Data (ตรงตามภาพที่ 2: รวม 7 คน -> 3 กม.: 0, 5 กม.: 4, 10 กม.: 3) ---
+        const initialApplicants = [
+            { id: 1, name: 'นายสมชาย ใจดี', phone: '081-234-5678', distance: '5 กิโลเมตร', shirt: 'L', date: '24/12/2026' },
+            { id: 2, name: 'นางสาวสมหญิง รักเรียน', phone: '089-876-5432', distance: '5 กิโลเมตร', shirt: 'M', date: '24/12/2026' },
+            { id: 3, name: 'นายกิตติพงศ์ สายลม', phone: '082-345-6789', distance: '10 กิโลเมตร', shirt: 'XL', date: '24/12/2026' },
+            { id: 4, name: 'นางสาวพิมพ์ชนก สดใส', phone: '086-543-2109', distance: '5 กิโลเมตร', shirt: 'S', date: '24/12/2026' },
+            { id: 5, name: 'นายธนากร กล้าหาญ', phone: '091-112-2334', distance: '10 กิโลเมตร', shirt: 'L', date: '24/12/2026' },
+            { id: 6, name: 'นางสาวณัฐฐา พาราดี', phone: '095-667-7889', distance: '5 กิโลเมตร', shirt: 'M', date: '24/12/2026' },
+            { id: 7, name: 'นายวรวุฒิ มั่นคง', phone: '084-998-8776', distance: '10 กิโลเมตร', shirt: '2XL', date: '24/12/2026' }
+        ];
+
+        const initialMembers = [
+            { id: 1, name: 'อาจารย์วิชัย พัฒนาการ', role: 'ผู้ดูแลระบบ' },
+            { id: 2, name: 'นางสาวมาลี บุญมี', role: 'เจ้าหน้าที่รับสมัคร' },
+            { id: 3, name: 'นายเอกชัย ศรีสุข', role: 'ฝ่ายการเงิน' }
+        ];
+
+        // --- App State ---
+        let applicants = [];
+        let members = [];
+        let pendingDeleteAction = null;
+
+        // --- Helpers ---
+        function formatDateTime(dateObj) {
+            const pad = (n) => String(n).padStart(2, '0');
+            const d = pad(dateObj.getDate());
+            const m = pad(dateObj.getMonth() + 1);
+            const y = dateObj.getFullYear();
+            const h = pad(dateObj.getHours());
+            const min = pad(dateObj.getMinutes());
+            return `${d}/${m}/${y} ${h}:${min}`;
+        }
+
+        function formatDateOnly(dateObj) {
+            const pad = (n) => String(n).padStart(2, '0');
+            return `${pad(dateObj.getDate())}/${pad(dateObj.getMonth() + 1)}/${dateObj.getFullYear()}`;
+        }
+
+        function showToast(message, type = 'success') {
+            const container = document.getElementById('toast-container');
+            const toast = document.createElement('div');
+            const bgColor = type === 'success' ? 'bg-green-600' : (type === 'error' ? 'bg-red-600' : 'bg-gray-800');
+            toast.className = `${bgColor} text-white px-5 py-3 rounded-xl shadow-lg text-sm font-medium pointer-events-auto transform transition-all duration-300 translate-y-2 opacity-0`;
+            toast.textContent = message;
+            container.appendChild(toast);
+
+            requestAnimationFrame(() => {
+                toast.classList.remove('translate-y-2', 'opacity-0');
+            });
+
+            setTimeout(() => {
+                toast.classList.add('opacity-0', 'translate-y-2');
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        function openConfirmModal(title, message, onConfirm) {
+            document.getElementById('confirm-title').textContent = title;
+            document.getElementById('confirm-message').textContent = message;
+            pendingDeleteAction = onConfirm;
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+        }
+
+        function closeConfirmModal() {
+            const modal = document.getElementById('confirm-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+            pendingDeleteAction = null;
+        }
+
+        // --- Load & Save Data ---
+        function loadData() {
+            const savedApplicants = localStorage.getItem(APPLICANTS_KEY);
+            applicants = savedApplicants ? JSON.parse(savedApplicants) : [...initialApplicants];
+
+            const savedMembers = localStorage.getItem(MEMBERS_KEY);
+            members = savedMembers ? JSON.parse(savedMembers) : [...initialMembers];
+
+            const savedUpdated = localStorage.getItem(LAST_UPDATED_KEY);
+            if (!savedUpdated) {
+                const nowStr = formatDateTime(new Date());
+                localStorage.setItem(LAST_UPDATED_KEY, nowStr);
+            }
+        }
+
+        function saveApplicants() {
+            localStorage.setItem(APPLICANTS_KEY, JSON.stringify(applicants));
+            const nowStr = formatDateTime(new Date());
+            localStorage.setItem(LAST_UPDATED_KEY, nowStr);
+            renderSummary();
+            renderApplicants();
+        }
+
+        function saveMembers() {
+            localStorage.setItem(MEMBERS_KEY, JSON.stringify(members));
+            renderMembers();
+        }
+
+        // --- Render Functions ---
+        function renderSummary() {
+            const total = applicants.length;
+            const count3k = applicants.filter(a => a.distance === '3 กิโลเมตร').length;
+            const count5k = applicants.filter(a => a.distance === '5 กิโลเมตร').length;
+            const count10k = applicants.filter(a => a.distance === '10 กิโลเมตร').length;
+
+            document.getElementById('stat-total').textContent = total;
+            document.getElementById('stat-3k').textContent = count3k;
+            document.getElementById('stat-5k').textContent = count5k;
+            document.getElementById('stat-10k').textContent = count10k;
+
+            const lastUpdated = localStorage.getItem(LAST_UPDATED_KEY) || formatDateTime(new Date());
+            document.getElementById('last-updated-text').textContent = `อัปเดตข้อมูลล่าสุด: ${lastUpdated}`;
+        }
+
+        function getDistanceBadge(distance) {
+            if (distance === '3 กิโลเมตร') {
+                return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-green-50 text-[#1E8E3E] border border-green-200">${distance}</span>`;
+            } else if (distance === '5 กิโลเมตร') {
+                return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-orange-50 text-[#F57C00] border border-orange-200">${distance}</span>`;
+            } else {
+                return `<span class="inline-flex items-center px-2.5 py-1 rounded-full text-xs font-medium bg-red-50 text-[#D32F2F] border border-red-200">${distance}</span>`;
+            }
+        }
+
+        function renderApplicants() {
+            const searchQuery = document.getElementById('search-input').value.trim().toLowerCase();
+            const filterDist = document.getElementById('filter-distance').value;
+
+            const filtered = applicants.filter(item => {
+                const matchSearch = item.name.toLowerCase().includes(searchQuery) || item.phone.toLowerCase().includes(searchQuery);
+                const matchDist = filterDist === 'all' || item.distance === filterDist;
+                return matchSearch && matchDist;
+            });
+
+            document.getElementById('list-count').textContent = filtered.length;
+            const tbody = document.getElementById('applicants-tbody');
+            const emptyState = document.getElementById('empty-list-state');
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            tbody.innerHTML = filtered.map((item, idx) => `
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="py-3.5 px-4 text-center text-gray-500">${idx + 1}</td>
+                    <td class="py-3.5 px-4 font-medium text-gray-800">${escapeHtml(item.name)}</td>
+                    <td class="py-3.5 px-4">${getDistanceBadge(item.distance)}</td>
+                    <td class="py-3.5 px-4 text-center"><span class="px-2 py-0.5 bg-gray-100 rounded text-xs font-semibold text-gray-700">${escapeHtml(item.shirt)}</span></td>
+                    <td class="py-3.5 px-4 text-gray-600">${escapeHtml(item.phone)}</td>
+                    <td class="py-3.5 px-4 text-gray-500 text-xs">${escapeHtml(item.date)}</td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="requestDeleteApplicant(${item.id})" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-medium transition-colors">
+                            ลบ
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function renderMembers() {
+            const tbody = document.getElementById('members-tbody');
+            if (members.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="4" class="py-8 text-center text-gray-400">ยังไม่มีรายชื่อสมาชิก</td></tr>`;
+                return;
+            }
+
+            tbody.innerHTML = members.map((m, idx) => `
+                <tr class="hover:bg-gray-50 transition-colors">
+                    <td class="py-3.5 px-4 text-center text-gray-500">${idx + 1}</td>
+                    <td class="py-3.5 px-4 font-medium text-gray-800">${escapeHtml(m.name)}</td>
+                    <td class="py-3.5 px-4">
+                        <span class="inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium bg-amber-50 text-[#B8790E] border border-amber-200">
+                            ${escapeHtml(m.role)}
+                        </span>
+                    </td>
+                    <td class="py-3.5 px-4 text-center">
+                        <button onclick="requestDeleteMember(${m.id})" class="text-xs px-3 py-1.5 rounded-lg bg-red-50 text-red-600 hover:bg-red-100 font-medium transition-colors">
+                            ลบ
+                        </button>
+                    </td>
+                </tr>
+            `).join('');
+        }
+
+        function escapeHtml(str) {
+            return String(str)
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#039;');
+        }
+
+        // --- Tab Switching ---
+        function switchTab(tabName) {
+            document.querySelectorAll('.tab-content').forEach(section => {
+                section.classList.add('hidden');
+            });
+            const targetSection = document.getElementById(`tab-${tabName}`);
+            if (targetSection) {
+                targetSection.classList.remove('hidden');
+            }
+
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                if (btn.dataset.tab === tabName) {
+                    btn.classList.add('text-[#D69014]', 'border-[#D69014]', 'font-semibold');
+                    btn.classList.remove('text-gray-500', 'border-transparent', 'font-medium');
+                } else {
+                    btn.classList.remove('text-[#D69014]', 'border-[#D69014]', 'font-semibold');
+                    btn.classList.add('text-gray-500', 'border-transparent', 'font-medium');
+                }
+            });
+        }
+
+        // --- Actions ---
+        window.requestDeleteApplicant = function(id) {
+            const target = applicants.find(a => a.id === id);
+            if (!target) return;
+            openConfirmModal(
+                'ยืนยันการลบผู้สมัคร',
+                `คุณต้องการลบรายชื่อ "${target.name}" ออกจากระบบใช่หรือไม่?`,
+                () => {
+                    applicants = applicants.filter(a => a.id !== id);
+                    saveApplicants();
+                    showToast('ลบรายชื่อผู้สมัครเรียบร้อยแล้ว', 'success');
+                }
+            );
+        };
+
+        window.requestDeleteMember = function(id) {
+            const target = members.find(m => m.id === id);
+            if (!target) return;
+            openConfirmModal(
+                'ยืนยันการลบสมาชิก',
+                `คุณต้องการลบเจ้าหน้าที่ "${target.name}" ใช่หรือไม่?`,
+                () => {
+                    members = members.filter(m => m.id !== id);
+                    saveMembers();
+                    showToast('ลบข้อมูลสมาชิกเรียบร้อยแล้ว', 'success');
+                }
+            );
+        };
+
+        // --- Event Listeners ---
+        document.addEventListener('DOMContentLoaded', () => {
+            loadData();
+            renderSummary();
+            renderApplicants();
+            renderMembers();
+
+            // Navigation clicks
+            document.querySelectorAll('.nav-btn').forEach(btn => {
+                btn.addEventListener('click', () => switchTab(btn.dataset.tab));
+            });
+
+            // Register Form
+            document.getElementById('register-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('reg-name').value.trim();
+                const phone = document.getElementById('reg-phone').value.trim();
+                const distance = document.getElementById('reg-distance').value;
+                const shirt = document.getElementById('reg-shirt').value;
+
+                if (!name || !phone) return;
+
+                const newEntry = {
+                    id: Date.now(),
+                    name,
+                    phone,
+                    distance,
+                    shirt,
+                    date: formatDateOnly(new Date())
+                };
+
+                applicants.unshift(newEntry);
+                saveApplicants();
+                e.target.reset();
+                showToast('ลงทะเบียนสมัครวิ่งสำเร็จแล้ว!', 'success');
+                switchTab('summary');
+            });
+
+            // Search & Filter
+            document.getElementById('search-input').addEventListener('input', renderApplicants);
+            document.getElementById('filter-distance').addEventListener('change', renderApplicants);
+
+            // Add Member Form
+            document.getElementById('member-form').addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('member-name').value.trim();
+                const role = document.getElementById('member-role').value;
+                if (!name) return;
+
+                members.push({ id: Date.now(), name, role });
+                saveMembers();
+                e.target.reset();
+                showToast('เพิ่มสมาชิกเรียบร้อยแล้ว', 'success');
+            });
+
+            // Modal buttons
+            document.getElementById('confirm-cancel-btn').addEventListener('click', closeConfirmModal);
+            document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+                if (typeof pendingDeleteAction === 'function') {
+                    pendingDeleteAction();
+                }
+                closeConfirmModal();
+            });
+        });
+    </script>
+</body>
+</html>
